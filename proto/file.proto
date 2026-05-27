@@ -1,0 +1,224 @@
+// pkg/proto/upload.proto
+
+syntax = "proto3";
+package proto;
+option go_package="gitlab.engr.illinois.edu/kk77/CS425-MP1";
+
+message UploadFileRequest {
+  string filename = 1;
+  bytes file = 2;
+  bool saveToSDFS = 3;
+  bool saveToResults = 4;
+}
+
+message UploadFileResponse {
+  string filename = 1;
+  string status = 2;
+}
+
+message CreateReplicaRequest {
+  string filename = 1;
+}
+
+message CreateReplicaResponse {
+  string filenameWithVersion = 1;
+  repeated string addresses = 2;
+}
+
+message GetLatestFileVersionRequest {
+  string filename = 1;
+}
+
+message GetLatestFileVersionResponse {
+  string filenameWithVersion = 1;
+}
+
+message SendFileToReplicaRequest {
+  string filename = 1;
+  string targetAddress = 2;
+}
+
+message SendFileToReplicaResponse {
+  string status = 1;
+}
+
+
+message GetSDFSFileRequest {
+  string requestedFilename = 1;
+  string localFilename = 2;
+  string targetAddress = 3;
+}
+
+message GetSDFSFileResponse {
+  string status = 1;
+}
+
+message SendGetRequestToReplicaRequest {
+  string requestedFilename = 1;
+  string localFilename = 2;
+  string targetAddress = 3;
+  bool saveToResults = 4;
+}
+
+message SendGetRequestToReplicaResponse {
+  string status = 1;
+}
+
+message DeleteFileRequest {
+  string filename = 1;
+}
+
+message DeleteFileResponse {
+  string status = 1;
+}
+
+message SendDeleteRequestToReplicaRequest {
+  string filename = 1;
+}
+
+message SendDeleteRequestToReplicaResponse {
+  string status = 1;
+}
+
+message GetReplicasWithFileNameRequest {
+  string filename = 1;
+
+}
+
+message GetReplicasWithFileNameResponse {
+  repeated string addresses = 1;
+}
+
+message GetMultipleFileVersionsRequest {
+  string requestedFilename = 1;
+  int32 numVersions = 2;
+  string localFilename = 3;
+  string targetAddress = 4;
+}
+
+message GetMultipleFileVersionsResponse {
+  string status = 1;
+}
+
+message SendGetMultipleFileVersionsRequestToReplicaRequest {
+  string requestedFilename = 1;
+  int32 numVersions = 2;
+  string localFilename = 3;
+  string targetAddress = 4;
+}
+
+message SendGetMultipleFileVersionsRequestToReplicaResponse {
+  string status = 1;
+}
+
+message GetFileInformationFromMembersRequest {
+  string requestString = 1;
+}
+
+message GetFileInformationFromMembersResponse {
+  string vmId = 1;
+  repeated string files = 2;
+}
+
+message SendJobInformationToCoordinatorRequest {
+  string request = 1;
+}
+
+message SendJobInformationToCoordinatorResponse {
+  string response = 1;
+}
+
+message SendPredictionTaskRequest {
+  repeated string filenames = 1;
+  repeated string addresses = 2;
+}
+
+message SendPredictionTaskResponse {
+  string status = 1;
+}
+
+message SendPredictionResultRequest {
+  float batch_time = 1;
+  string vmAddress = 2;
+  string currentModel = 3;
+  string requestedSdfsName = 4;
+}
+
+message SendPredictionResultResponse {
+  repeated string filenames = 1;
+  repeated string addresses = 2;
+  string newModel = 3;
+  repeated string replicaAddresses = 4;
+  string versionedFilename = 5;
+}
+
+message SendDistributionInfoToBackupCoordinatorRequest {
+  repeated string InceptionJobs = 1;
+  repeated string ResnetJobs = 2;
+  repeated string InceptionVMs = 3;
+  repeated string ResnetVMs = 4;
+  repeated string TotalInceptionJobsList = 5;
+  repeated string TotalResnetJobsList = 6;
+  repeated float InceptionQueryRates = 7;
+  repeated float ResnetQueryRates = 8;
+  repeated float InceptionQueryTimes = 9;
+  repeated float ResnetQueryTimes = 10;
+  int32 InceptionBatchSize = 11;
+  int32 ResnetBatchSize = 12;
+}
+
+message SendDistributionInfoToBackupCoordinatorResponse {
+  string status = 1;
+}
+
+message ReceiveFilesToFetchForResultsRequest {
+  string request = 1;
+  string address = 2;
+}
+
+message ReceiveFilesToFetchForResultsResponse {
+  string status = 1;
+}
+
+message GetJobStatsFromCoordinatorRequest {
+}
+
+message GetJobStatsFromCoordinatorResponse {
+  float inceptionAverage = 1;
+  float resnetAverage = 2;
+  float inceptionMedian = 3;
+  float resnetMedian = 4;
+  float inceptionStandardDeviation = 5;
+  float resnetStandardDeviation = 6;
+  float inceptionNinetyPercentile = 7;
+  float resnetNinetyPercentile = 8;
+  float InceptionNinetyFivePercentile = 9;
+  float ResnetNinetyFivePercentile = 10;
+  float InceptionNinetyNinePercentile = 11;
+  float ResnetNinetyNinePercentile = 12;
+  int32 inceptionQueryCount = 13;
+  int32 resnetQueryCount = 14;
+}
+
+service FileService {
+  rpc UploadFile(stream UploadFileRequest) returns (UploadFileResponse) {}
+  rpc RequestReplicaNodes(CreateReplicaRequest) returns (CreateReplicaResponse) {}
+  rpc GetLatestFileVersion(GetLatestFileVersionRequest) returns (GetLatestFileVersionResponse) {}
+  rpc SendFileToReplica(SendFileToReplicaRequest) returns (SendFileToReplicaResponse) {}
+  rpc GetSDFSFile(GetSDFSFileRequest) returns (GetSDFSFileResponse) {}
+  rpc SendGetRequestToReplica(SendGetRequestToReplicaRequest) returns (SendGetRequestToReplicaResponse) {}
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse) {}
+  rpc SendDeleteRequestToReplica(SendDeleteRequestToReplicaRequest) returns (SendDeleteRequestToReplicaResponse) {}
+  rpc GetReplicasWithFileName(GetReplicasWithFileNameRequest) returns (GetReplicasWithFileNameResponse) {}
+  rpc GetMultipleFileVersions(GetMultipleFileVersionsRequest) returns (GetMultipleFileVersionsResponse) {}
+  rpc SendGetMultipleFileVersionsRequestToReplica(SendGetMultipleFileVersionsRequestToReplicaRequest) returns (SendGetMultipleFileVersionsRequestToReplicaResponse) {}
+  rpc GetFileInformationFromMembers(GetFileInformationFromMembersRequest) returns (GetFileInformationFromMembersResponse) {}
+
+  rpc SendJobInformationToCoordinator(SendJobInformationToCoordinatorRequest) returns (SendJobInformationToCoordinatorResponse) {}
+  rpc SendInceptionPredictionTask(SendPredictionTaskRequest) returns (SendPredictionTaskResponse) {}
+  rpc SendResnetPredictionTask(SendPredictionTaskRequest) returns (SendPredictionTaskResponse) {}
+  rpc SendPredictionResult(SendPredictionResultRequest) returns (SendPredictionResultResponse) {}
+  rpc SendDistributionInfoToBackupCoordinator(SendDistributionInfoToBackupCoordinatorRequest) returns (SendDistributionInfoToBackupCoordinatorResponse) {}
+  rpc ReceiveFilesToFetchForResults(ReceiveFilesToFetchForResultsRequest) returns (ReceiveFilesToFetchForResultsResponse) {}
+  rpc GetJobStatsFromCoordinator(GetJobStatsFromCoordinatorRequest) returns (GetJobStatsFromCoordinatorResponse) {}
+}

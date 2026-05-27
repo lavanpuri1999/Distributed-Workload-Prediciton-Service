@@ -1,0 +1,18 @@
+syntax = "proto3";
+package proto;
+option go_package="gitlab.engr.illinois.edu/kk77/CS425-MP1";
+
+message QueryInput {
+  string query = 1;
+  bool isRegex = 2;
+}
+
+message QueryResult {
+  repeated string logLines= 1;
+  int32 count = 2;
+  string vmId = 3;
+}
+
+service LogService {
+  rpc QueryLogFiles(QueryInput) returns (QueryResult) {}
+}

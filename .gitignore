@@ -1,0 +1,9 @@
+.idea/
+logs/
+.DS_Store
+.env
+sdfs/
+
+# Model weights are downloaded/generated locally and exceed GitHub file limits.
+IDunnoService/*.pt
+scripts/*.pt
