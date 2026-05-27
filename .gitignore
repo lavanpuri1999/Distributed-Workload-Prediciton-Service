@@ -1,0 +1,9 @@
+.idea/
+logs/
+.DS_Store
+.env
+sdfs/
+
+# Large model files
+IDunnoService/*.pt
+*.pt

@@ -1,0 +1,17 @@
+syntax = "proto3";
+package proto;
+
+option go_package="gitlab.engr.illinois.edu/kk77/CS425-MP1";
+
+message Request {
+  repeated string filenames = 1;
+}
+
+message Response {
+  repeated string results = 1;
+}
+
+service ClassifierService {
+  rpc GetInceptionPrediction(Request) returns (Response);
+  rpc GetResnetPrediction(Request) returns (Response);
+}

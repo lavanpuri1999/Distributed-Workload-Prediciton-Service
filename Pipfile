@@ -1,0 +1,23 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[[source]]
+url = "https://download.pytorch.org/whl/cpu"
+verify_ssl = true
+name = "downloadpytorch"
+
+[dev-packages]
+grpcio = "*"
+grpcio-tools = "*"
+google = "*"
+
+[packages]
+torch = {version = "*", index = "downloadpytorch"}
+requests = "*"
+torchvision = {version = "*", index = "downloadpytorch"}
+pillow = "*"
+
+[requires]
+python_version = "3.9"
